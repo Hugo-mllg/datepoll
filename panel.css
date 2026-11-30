@@ -145,6 +145,7 @@ input[type="text"].invalid { border-color: var(--danger); }
 
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .row > .label { width: 44px; }
+.panel:lang(de) .row > .label { width: 60px; } /* fits "Uhrzeiten" */
 
 .seg {
   display: flex;

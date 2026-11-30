@@ -18,7 +18,7 @@ Name and summary come from `_locales/<lang>/messages.json` (name max. 75 charact
 ```
 Find a date with your group without leaving WhatsApp. Planning a dinner, a trip, a meeting or a game night? Datepoll turns "which day works for everyone?" into a WhatsApp poll in seconds, without typing every date by hand. Like a Doodle-style scheduling poll, but inside the group chat where everyone already is.
 
-How it works: click the calendar button next to + in any chat on WhatsApp Web, pick your days and times, and press Create poll. Datepoll fills in WhatsApp's own poll dialog. You check it and press Send yourself.
+How it works: click the calendar button next to + in any chat on WhatsApp Web, pick your days and times, and press Preview poll. Datepoll fills in WhatsApp's own poll dialog. You check it and press Send yourself.
 
 • Calendar: click days, or shift-click to select a date range
 • Filter: all days, weekdays only or weekends only
@@ -26,6 +26,7 @@ How it works: click the calendar button next to + in any chat on WhatsApp Web, p
 • Group by week: one option per week for rough planning
 • Stays within WhatsApp's 12-option limit, with suggestions when you go over
 • Date labels in English, German or French
+• Panel in English, German or French
 • Remembers your usual time slots and settings
 • Works with WhatsApp's light and dark theme
 
@@ -43,7 +44,7 @@ Datepoll is not affiliated with, endorsed by or connected to WhatsApp or Meta.
 ```
 Einen Termin mit der Gruppe finden, ohne WhatsApp zu verlassen. Ein Abendessen, einen Ausflug, ein Meeting oder einen Spieleabend planen? Datepoll macht aus „Wann habt ihr Zeit?" in Sekunden eine WhatsApp-Umfrage, ohne jedes Datum von Hand einzutippen. Eine Terminumfrage wie bei Doodle, aber direkt im Gruppenchat, in dem sowieso alle sind.
 
-So geht's: In einem Chat auf WhatsApp Web neben dem + auf den Kalender-Button klicken, Tage und Uhrzeiten wählen und auf „Create poll" klicken. Datepoll füllt das Umfrage-Fenster von WhatsApp aus. Du prüfst die Umfrage und klickst selbst auf Senden.
+So geht's: In einem Chat auf WhatsApp Web neben dem + auf den Kalender-Button klicken, Tage und Uhrzeiten wählen und auf „Preview poll" klicken. Datepoll füllt das Umfrage-Fenster von WhatsApp aus. Du prüfst die Umfrage und klickst selbst auf Senden.
 
 • Kalender: Tage anklicken oder mit Shift-Klick einen Zeitraum wählen
 • Filter: alle Tage, nur Werktage oder nur Wochenenden
@@ -51,6 +52,7 @@ So geht's: In einem Chat auf WhatsApp Web neben dem + auf den Kalender-Button kl
 • Nach Woche gruppieren: eine Option pro Woche für die grobe Planung
 • Hält das Limit von 12 Optionen ein und macht Vorschläge, wenn es mehr werden
 • Datumsangaben auf Deutsch, Englisch oder Französisch
+• Bedienung auf Deutsch, Englisch oder Französisch
 • Merkt sich deine üblichen Uhrzeiten und Einstellungen
 • Funktioniert mit dem hellen und dunklen Design von WhatsApp
 
@@ -68,7 +70,7 @@ Datepoll steht in keiner Verbindung zu WhatsApp oder Meta und wird nicht von ihn
 ```
 Trouvez une date avec votre groupe sans quitter WhatsApp. Un dîner, un week-end, une réunion ou une soirée jeux à organiser ? Datepoll transforme « Quel jour vous arrange ? » en sondage WhatsApp en quelques secondes, sans taper chaque date à la main. Comme un sondage de dates façon Doodle, mais directement dans le groupe où tout le monde se trouve déjà.
 
-Comment ça marche : dans une discussion sur WhatsApp Web, cliquez sur le bouton calendrier à côté du +, choisissez les jours et les horaires, puis cliquez sur « Create poll ». Datepoll remplit la fenêtre de sondage de WhatsApp. Vous vérifiez le sondage et cliquez vous-même sur Envoyer.
+Comment ça marche : dans une discussion sur WhatsApp Web, cliquez sur le bouton calendrier à côté du +, choisissez les jours et les horaires, puis cliquez sur « Preview poll ». Datepoll remplit la fenêtre de sondage de WhatsApp. Vous vérifiez le sondage et cliquez vous-même sur Envoyer.
 
 • Calendrier : cliquez sur des jours, ou Maj-clic pour choisir une période
 • Filtre : tous les jours, jours de semaine ou week-ends uniquement
@@ -76,6 +78,7 @@ Comment ça marche : dans une discussion sur WhatsApp Web, cliquez sur le bouton
 • Regrouper par semaine : une option par semaine pour une première planification
 • Respecte la limite de 12 options de WhatsApp et propose des solutions si vous la dépassez
 • Dates en français, anglais ou allemand
+• Interface en français, anglais ou allemand
 • Garde en mémoire vos horaires et réglages habituels
 • Compatible avec les thèmes clair et sombre de WhatsApp
 
@@ -117,7 +120,7 @@ Saves the user's panel settings (time slots, day filter, label language, custom 
 **Host permission justification** (content script on https://web.whatsapp.com/*):
 
 ```
-The extension's only function is on WhatsApp Web: it adds a calendar button to the chat footer and, when the user clicks "Create poll", fills WhatsApp's poll dialog with the selected dates. It runs on no other site.
+The extension's only function is on WhatsApp Web: it adds a calendar button to the chat footer and, when the user clicks "Preview poll", fills WhatsApp's poll dialog with the selected dates. It runs on no other site.
 ```
 
 **Remote code:** No, I am not using remote code.

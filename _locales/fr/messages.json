@@ -4,5 +4,119 @@
   },
   "extDescription": {
     "message": "Trouvez une date avec votre groupe : choisissez jours et horaires dans un calendrier, Datepoll crée le sondage WhatsApp Web."
+  },
+  "locale": {
+    "message": "fr"
+  },
+  "panelTitle": {
+    "message": "Sondage de dates"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "question": {
+    "message": "Question"
+  },
+  "prevMonth": {
+    "message": "Mois précédent"
+  },
+  "nextMonth": {
+    "message": "Mois suivant"
+  },
+  "calendarHint": {
+    "message": "Cliquez sur les jours. Maj+clic sélectionne une période."
+  },
+  "days": {
+    "message": "Jours"
+  },
+  "filterAll": {
+    "message": "Tous"
+  },
+  "filterWeekdays": {
+    "message": "En semaine"
+  },
+  "filterWeekends": {
+    "message": "Week-ends"
+  },
+  "times": {
+    "message": "Horaires"
+  },
+  "timePlaceholder": {
+    "message": "ex. 18:00"
+  },
+  "addTime": {
+    "message": "Ajouter un horaire"
+  },
+  "removeTime": {
+    "message": "Retirer $1"
+  },
+  "labels": {
+    "message": "Langue"
+  },
+  "groupByWeek": {
+    "message": "Regrouper par semaine"
+  },
+  "multipleAnswers": {
+    "message": "Autoriser plusieurs réponses"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "noDays": {
+    "message": "Aucun jour sélectionné"
+  },
+  "tooMany": {
+    "message": "Trop d'options."
+  },
+  "fixWeekdaysOnly": {
+    "message": "En semaine uniquement"
+  },
+  "fixWithoutTimes": {
+    "message": "Sans horaires"
+  },
+  "fixGroupByWeek": {
+    "message": "Par semaine"
+  },
+  "clear": {
+    "message": "Effacer"
+  },
+  "previewPoll": {
+    "message": "Aperçu du sondage"
+  },
+  "buttonTitle": {
+    "message": "Créer un sondage de dates"
+  },
+  "errAttach": {
+    "message": "Bouton Joindre introuvable"
+  },
+  "errPollMenu": {
+    "message": "Option Sondage introuvable dans le menu"
+  },
+  "errPollDialog": {
+    "message": "Fenêtre de sondage introuvable"
+  },
+  "errOptionField": {
+    "message": "Champ d'option $1 introuvable"
+  },
+  "errFocus": {
+    "message": "Impossible de sélectionner un champ du sondage"
+  },
+  "errMinOptions": {
+    "message": "Un sondage doit avoir au moins 2 options"
+  },
+  "errMaxOptions": {
+    "message": "WhatsApp autorise au maximum $1 options"
+  },
+  "errMultipleSwitch": {
+    "message": "Interrupteur des réponses multiples introuvable"
+  },
+  "errMultipleSet": {
+    "message": "Impossible de régler Autoriser plusieurs réponses"
+  },
+  "errQuestionFill": {
+    "message": "La question n'a pas été remplie correctement"
+  },
+  "errOptionsFill": {
+    "message": "Certaines options n'ont pas été remplies correctement"
   }
 }

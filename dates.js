@@ -139,18 +139,19 @@ function buildOptions({ days, filter = 'all', times = [], groupByWeek = false, l
 }
 
 // When a selection has too many options, list the single changes that bring it under the limit.
+// `id` is the message key of the fix's button text in _locales/.
 function suggestFixes(selection, max) {
   const count = (changes) => buildOptions({ ...selection, ...changes }).length;
   const candidates = [];
 
   if ((selection.filter ?? 'all') === 'all' && selection.days.some(isWeekend)) {
-    candidates.push({ label: 'Weekdays only', changes: { filter: 'weekdays' } });
+    candidates.push({ id: 'fixWeekdaysOnly', changes: { filter: 'weekdays' } });
   }
   if ((selection.times ?? []).length > 0 && !selection.groupByWeek) {
-    candidates.push({ label: 'Without times', changes: { times: [] } });
+    candidates.push({ id: 'fixWithoutTimes', changes: { times: [] } });
   }
   if (!selection.groupByWeek) {
-    candidates.push({ label: 'Group by week', changes: { groupByWeek: true } });
+    candidates.push({ id: 'fixGroupByWeek', changes: { groupByWeek: true } });
   }
 
   return candidates

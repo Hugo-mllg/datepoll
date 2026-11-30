@@ -13,7 +13,8 @@ Click the calendar button next to Attach (+) in any chat, pick the days, and Dat
 - **Time slots:** add times like `18:00`, `9.30` or `20h30`. Each day gets one option per time.
 - **Group by week:** one option per week ("Mon 2 – Fri 6 Nov"), for rough planning.
 - **12-option limit:** WhatsApp polls allow at most 12 options. Datepoll shows the count and suggests ways to get under the limit.
-- **Labels in English, German or French.** "Auto" follows WhatsApp's language.
+- **Labels in English, German or French.** "Auto" follows WhatsApp's language, which also sets the default question.
+- **Panel in English, German or French**, following Chrome's language.
 - **Remembers your settings:** time slots, filter, label language, question and "multiple answers". Selected days are not remembered.
 - Matches WhatsApp's light and dark theme.
 
@@ -30,7 +31,7 @@ It works in other Chromium browsers too (Edge, Brave, Arc).
 
 ## How it works
 
-Datepoll runs only on `web.whatsapp.com`. When you click **Create poll**, it opens WhatsApp's Attach → Poll dialog and types the question and options into it, the same as you would. Then it checks that every field holds the right text. It doesn't use any of WhatsApp's internal functions, read your messages or contact any server. Its only permission, `storage`, is for remembering your settings.
+Datepoll runs only on `web.whatsapp.com`. When you click **Preview poll**, it opens WhatsApp's Attach → Poll dialog and types the question and options into it, the same as you would. Then it checks that every field holds the right text. It doesn't use any of WhatsApp's internal functions, read your messages or contact any server. Its only permission, `storage`, is for remembering your settings.
 
 When WhatsApp changes its page, the button or the filling can stop working. All lookups into WhatsApp's page are in [`selectors.js`](selectors.js), so that's the place to fix it.
 

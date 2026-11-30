@@ -1,8 +1,12 @@
 // Date picker panel. Lives in a shadow root so WhatsApp's styles and ours never mix.
 
-const MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const WEEKDAY_HEADERS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
-const FILTERS = [['all', 'All'], ['weekdays', 'Weekdays'], ['weekends', 'Weekends']];
+const MONTH_TITLE = new Intl.DateTimeFormat(UI_LOCALE, { month: 'long', year: 'numeric' });
+// Two letters, Monday first: 2026-11-02 is a Monday.
+const WEEKDAY_HEADERS = Array.from({ length: 7 }, (_, i) => {
+  const name = new Date(2026, 10, 2 + i).toLocaleDateString(UI_LOCALE, { weekday: 'short' });
+  return name[0].toUpperCase() + name[1];
+});
+const FILTERS = [['all', t('filterAll')], ['weekdays', t('filterWeekdays')], ['weekends', t('filterWeekends')]];
 const LANG_CHOICES = [['auto', 'Auto'], ['en', 'EN'], ['de', 'DE'], ['fr', 'FR']];
 const DEFAULT_QUESTION = {
   en: 'When works for you?',
@@ -15,55 +19,55 @@ const SAVED_SETTINGS = ['filter', 'times', 'groupByWeek', 'multipleAnswers', 'qu
 
 const PANEL_HTML = `
 <link rel="stylesheet" href="${chrome.runtime.getURL('panel.css')}">
-<div class="panel" role="dialog" aria-label="Date poll" tabindex="-1">
+<div class="panel" lang="${UI_LOCALE}" role="dialog" aria-label="${t('panelTitle')}" tabindex="-1">
   <header>
-    <span class="title">Date poll</span>
-    <button type="button" class="icon close" aria-label="Close">×</button>
+    <span class="title">${t('panelTitle')}</span>
+    <button type="button" class="icon close" aria-label="${t('close')}">×</button>
   </header>
   <div class="body">
     <label class="field">
-      <span class="label">Question</span>
+      <span class="label">${t('question')}</span>
       <input type="text" class="question">
     </label>
 
     <div class="cal">
       <div class="cal-nav">
-        <button type="button" class="icon prev" aria-label="Previous month">‹</button>
+        <button type="button" class="icon prev" aria-label="${t('prevMonth')}">‹</button>
         <span class="month"></span>
-        <button type="button" class="icon next" aria-label="Next month">›</button>
+        <button type="button" class="icon next" aria-label="${t('nextMonth')}">›</button>
       </div>
       <div class="grid"></div>
-      <p class="hint">Click days. Shift-click selects a range.</p>
+      <p class="hint">${t('calendarHint')}</p>
     </div>
 
     <div class="row">
-      <span class="label">Days</span>
+      <span class="label">${t('days')}</span>
       <div class="seg">${FILTERS.map(([v, l]) => `<button type="button" data-filter="${v}">${l}</button>`).join('')}</div>
     </div>
 
     <div class="row times">
-      <span class="label">Times</span>
-      <input type="text" class="time-input" placeholder="e.g. 18:00" aria-label="Add time">
+      <span class="label">${t('times')}</span>
+      <input type="text" class="time-input" placeholder="${t('timePlaceholder')}" aria-label="${t('addTime')}">
       <div class="chips"></div>
     </div>
 
     <div class="row">
-      <span class="label">Labels</span>
+      <span class="label">${t('labels')}</span>
       <div class="seg">${LANG_CHOICES.map(([v, l]) => `<button type="button" data-lang="${v}">${l}</button>`).join('')}</div>
     </div>
 
-    <label class="check"><input type="checkbox" class="group"> Group by week</label>
-    <label class="check"><input type="checkbox" class="multiple"> Allow multiple answers</label>
+    <label class="check"><input type="checkbox" class="group"> ${t('groupByWeek')}</label>
+    <label class="check"><input type="checkbox" class="multiple"> ${t('multipleAnswers')}</label>
 
     <div class="preview">
-      <div class="preview-head"><span class="label">Options</span><span class="count"></span></div>
+      <div class="preview-head"><span class="label">${t('options')}</span><span class="count"></span></div>
       <ol class="options"></ol>
       <div class="fixes"></div>
     </div>
   </div>
   <footer>
-    <button type="button" class="btn clear">Clear</button>
-    <button type="button" class="btn primary create">Create poll</button>
+    <button type="button" class="btn clear">${t('clear')}</button>
+    <button type="button" class="btn primary create">${t('previewPoll')}</button>
   </footer>
 </div>`;
 
@@ -98,8 +102,9 @@ function createPanel({ onCreate }) {
 
   const labelLang = () => {
     if (state.lang !== 'auto') return state.lang;
+    // WhatsApp's language, else the panel's (always en, de or fr).
     const wa = document.documentElement.lang.slice(0, 2);
-    return wa in LABELS ? wa : 'en';
+    return wa in LABELS ? wa : UI_LOCALE;
   };
   const question = () => state.question ?? DEFAULT_QUESTION[labelLang()];
 
@@ -143,7 +148,8 @@ function createPanel({ onCreate }) {
 
   function renderCalendar() {
     const [y, m] = state.month.split('-').map(Number);
-    $('.month').textContent = `${MONTH_LONG[m - 1]} ${y}`;
+    const title = MONTH_TITLE.format(new Date(y, m - 1, 1)); // French months are lowercase
+    $('.month').textContent = title[0].toUpperCase() + title.slice(1);
     $('.prev').disabled = state.month <= today.slice(0, 7);
 
     const first = `${state.month}-01`;
@@ -175,8 +181,9 @@ function createPanel({ onCreate }) {
     }
     // Don't overwrite the question while it's being typed.
     if (root.activeElement !== $('.question')) $('.question').value = question();
+    $('.question').lang = labelLang(); // the poll's language, not the panel's
     setHTML($('.chips'), state.times
-      .map((t) => `<span class="chip">${t}<button type="button" data-remove-time="${t}" aria-label="Remove ${t}">×</button></span>`)
+      .map((time) => `<span class="chip">${time}<button type="button" data-remove-time="${time}" aria-label="${t('removeTime', time)}">×</button></span>`)
       .join(''));
     // Hidden chips fade out at the edge, so it's clear there are more to scroll to.
     $('.chips').classList.toggle('overflow', $('.chips').scrollWidth > $('.chips').clientWidth);
@@ -193,14 +200,15 @@ function createPanel({ onCreate }) {
     $('.count').classList.toggle('over', over);
     setHTML($('.options'), options.length
       ? options.map((o) => `<li>${o}</li>`).join('')
-      : '<li class="empty">No days selected</li>');
+      : `<li class="empty">${t('noDays')}</li>`);
 
     fixes = over ? suggestFixes(selection(), WA_MAX_OPTIONS) : [];
     setHTML($('.fixes'), over
-      ? `<span>Too many options.</span>${fixes.map((f, i) => `<button type="button" class="fix" data-fix="${i}">${f.label} (${f.count})</button>`).join('')}`
+      ? `<span>${t('tooMany')}</span>${fixes.map((f, i) => `<button type="button" class="fix" data-fix="${i}">${t(f.id)} (${f.count})</button>`).join('')}`
       : '');
     $('.fixes').hidden = !over;
 
+    $('.options').lang = labelLang();
     $('.create').disabled = options.length < 2 || over;
   }
 
@@ -245,32 +253,32 @@ function createPanel({ onCreate }) {
   }
 
   panel.addEventListener('click', (e) => {
-    const t = e.target.closest('button');
-    if (!t || t.disabled) return;
+    const btn = e.target.closest('button');
+    if (!btn || btn.disabled) return;
 
-    if (t.dataset.day) {
-      clickDay(t.dataset.day, e.shiftKey);
-    } else if (t.dataset.filter) {
-      state.filter = t.dataset.filter;
+    if (btn.dataset.day) {
+      clickDay(btn.dataset.day, e.shiftKey);
+    } else if (btn.dataset.filter) {
+      state.filter = btn.dataset.filter;
       save('filter');
-    } else if (t.dataset.lang) {
-      state.lang = t.dataset.lang;
+    } else if (btn.dataset.lang) {
+      state.lang = btn.dataset.lang;
       save('lang');
-    } else if (t.dataset.removeTime) {
-      state.times = state.times.filter((x) => x !== t.dataset.removeTime);
+    } else if (btn.dataset.removeTime) {
+      state.times = state.times.filter((x) => x !== btn.dataset.removeTime);
       save('times');
-    } else if (t.dataset.fix) {
-      Object.assign(state, fixes[Number(t.dataset.fix)].changes); // this poll only: not saved
-    } else if (t.matches('.prev')) {
+    } else if (btn.dataset.fix) {
+      Object.assign(state, fixes[Number(btn.dataset.fix)].changes); // this poll only: not saved
+    } else if (btn.matches('.prev')) {
       return shiftMonth(-1);
-    } else if (t.matches('.next')) {
+    } else if (btn.matches('.next')) {
       return shiftMonth(1);
-    } else if (t.matches('.close')) {
+    } else if (btn.matches('.close')) {
       return close();
-    } else if (t.matches('.clear')) {
+    } else if (btn.matches('.clear')) {
       state.days.clear();
       state.anchor = null;
-    } else if (t.matches('.create')) {
+    } else if (btn.matches('.create')) {
       const options = buildOptions(selection());
       close();
       return onCreate({ question: question().trim() || DEFAULT_QUESTION[labelLang()], options, multipleAnswers: state.multipleAnswers });

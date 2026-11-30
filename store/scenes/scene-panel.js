@@ -1,4 +1,6 @@
 // Builds a static Datepoll panel for the store scenes, with option labels from dates.js.
+// The scenes show the English UI.
+const FIX_LABELS = { fixWeekdaysOnly: 'Weekdays only', fixWithoutTimes: 'Without times', fixGroupByWeek: 'Group by week' };
 function scenePanel({ question, month, firstWeekday, monthDays, year, monthNum, selected, filter = 'all', times = [], lang = 'auto', groupByWeek = false, showLabels = false }) {
   const pad = (n) => String(n).padStart(2, '0');
   const days = selected.map((d) => `${year}-${pad(monthNum)}-${pad(d)}`);
@@ -27,9 +29,9 @@ function scenePanel({ question, month, firstWeekday, monthDays, year, monthNum, 
       <div class="preview">
         <div class="preview-head"><span class="label">Options</span><span class="count${over ? ' over' : ''}">${options.length} / 12</span></div>
         <ol class="options">${options.map((o) => `<li>${o}</li>`).join('')}</ol>
-        ${over ? `<div class="fixes"><span>Too many options.</span>${fixes.map((f) => `<button class="fix">${f.label} (${f.count})</button>`).join('')}</div>` : ''}
+        ${over ? `<div class="fixes"><span>Too many options.</span>${fixes.map((f) => `<button class="fix">${FIX_LABELS[f.id]} (${f.count})</button>`).join('')}</div>` : ''}
       </div>
     </div>
-    <footer><button class="btn clear">Clear</button><button class="btn primary create">Create poll</button></footer>
+    <footer><button class="btn clear">Clear</button><button class="btn primary create">Preview poll</button></footer>
   </div>`;
 }

@@ -6,5 +6,120 @@
   "extDescription": {
     "message": "Find a date with your group: pick days and times in a calendar and turn them into a WhatsApp Web poll in one click.",
     "description": "Store summary, max. 132 characters"
+  },
+  "locale": {
+    "message": "en",
+    "description": "Locale for month and weekday names"
+  },
+  "panelTitle": {
+    "message": "Date poll"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "question": {
+    "message": "Question"
+  },
+  "prevMonth": {
+    "message": "Previous month"
+  },
+  "nextMonth": {
+    "message": "Next month"
+  },
+  "calendarHint": {
+    "message": "Click days. Shift-click selects a range."
+  },
+  "days": {
+    "message": "Days"
+  },
+  "filterAll": {
+    "message": "All"
+  },
+  "filterWeekdays": {
+    "message": "Weekdays"
+  },
+  "filterWeekends": {
+    "message": "Weekends"
+  },
+  "times": {
+    "message": "Times"
+  },
+  "timePlaceholder": {
+    "message": "e.g. 18:00"
+  },
+  "addTime": {
+    "message": "Add time"
+  },
+  "removeTime": {
+    "message": "Remove $1"
+  },
+  "labels": {
+    "message": "Labels"
+  },
+  "groupByWeek": {
+    "message": "Group by week"
+  },
+  "multipleAnswers": {
+    "message": "Allow multiple answers"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "noDays": {
+    "message": "No days selected"
+  },
+  "tooMany": {
+    "message": "Too many options."
+  },
+  "fixWeekdaysOnly": {
+    "message": "Weekdays only"
+  },
+  "fixWithoutTimes": {
+    "message": "Without times"
+  },
+  "fixGroupByWeek": {
+    "message": "Group by week"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "previewPoll": {
+    "message": "Preview poll"
+  },
+  "buttonTitle": {
+    "message": "Create date poll"
+  },
+  "errAttach": {
+    "message": "Couldn't find the Attach button"
+  },
+  "errPollMenu": {
+    "message": "Couldn't find the Poll menu item"
+  },
+  "errPollDialog": {
+    "message": "Couldn't find the poll dialog"
+  },
+  "errOptionField": {
+    "message": "Couldn't find option field $1"
+  },
+  "errFocus": {
+    "message": "Couldn't focus a poll field"
+  },
+  "errMinOptions": {
+    "message": "A poll needs at least 2 options"
+  },
+  "errMaxOptions": {
+    "message": "WhatsApp allows at most $1 options"
+  },
+  "errMultipleSwitch": {
+    "message": "Couldn't find the multiple answers switch"
+  },
+  "errMultipleSet": {
+    "message": "Couldn't set Allow multiple answers"
+  },
+  "errQuestionFill": {
+    "message": "The question did not fill correctly"
+  },
+  "errOptionsFill": {
+    "message": "Some options did not fill correctly"
   }
 }

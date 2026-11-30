@@ -4,5 +4,119 @@
   },
   "extDescription": {
     "message": "Termin in der Gruppe finden: Tage und Uhrzeiten im Kalender wählen und mit einem Klick eine Umfrage in WhatsApp Web erstellen."
+  },
+  "locale": {
+    "message": "de"
+  },
+  "panelTitle": {
+    "message": "Terminumfrage"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "question": {
+    "message": "Frage"
+  },
+  "prevMonth": {
+    "message": "Vorheriger Monat"
+  },
+  "nextMonth": {
+    "message": "Nächster Monat"
+  },
+  "calendarHint": {
+    "message": "Tage anklicken. Shift-Klick wählt einen Zeitraum."
+  },
+  "days": {
+    "message": "Tage"
+  },
+  "filterAll": {
+    "message": "Alle"
+  },
+  "filterWeekdays": {
+    "message": "Mo–Fr"
+  },
+  "filterWeekends": {
+    "message": "Sa–So"
+  },
+  "times": {
+    "message": "Uhrzeiten"
+  },
+  "timePlaceholder": {
+    "message": "z. B. 18:00"
+  },
+  "addTime": {
+    "message": "Uhrzeit hinzufügen"
+  },
+  "removeTime": {
+    "message": "$1 entfernen"
+  },
+  "labels": {
+    "message": "Sprache"
+  },
+  "groupByWeek": {
+    "message": "Nach Woche gruppieren"
+  },
+  "multipleAnswers": {
+    "message": "Mehrere Antworten erlauben"
+  },
+  "options": {
+    "message": "Optionen"
+  },
+  "noDays": {
+    "message": "Keine Tage ausgewählt"
+  },
+  "tooMany": {
+    "message": "Zu viele Optionen."
+  },
+  "fixWeekdaysOnly": {
+    "message": "Nur Mo–Fr"
+  },
+  "fixWithoutTimes": {
+    "message": "Ohne Uhrzeiten"
+  },
+  "fixGroupByWeek": {
+    "message": "Nach Woche gruppieren"
+  },
+  "clear": {
+    "message": "Leeren"
+  },
+  "previewPoll": {
+    "message": "Vorschau ansehen"
+  },
+  "buttonTitle": {
+    "message": "Terminumfrage erstellen"
+  },
+  "errAttach": {
+    "message": "Anhängen-Button nicht gefunden"
+  },
+  "errPollMenu": {
+    "message": "Menüpunkt Umfrage nicht gefunden"
+  },
+  "errPollDialog": {
+    "message": "Umfrage-Fenster nicht gefunden"
+  },
+  "errOptionField": {
+    "message": "Optionsfeld $1 nicht gefunden"
+  },
+  "errFocus": {
+    "message": "Umfragefeld konnte nicht ausgewählt werden"
+  },
+  "errMinOptions": {
+    "message": "Eine Umfrage braucht mindestens 2 Optionen"
+  },
+  "errMaxOptions": {
+    "message": "WhatsApp erlaubt höchstens $1 Optionen"
+  },
+  "errMultipleSwitch": {
+    "message": "Schalter für mehrere Antworten nicht gefunden"
+  },
+  "errMultipleSet": {
+    "message": "Mehrere Antworten erlauben konnte nicht gesetzt werden"
+  },
+  "errQuestionFill": {
+    "message": "Die Frage wurde nicht richtig eingetragen"
+  },
+  "errOptionsFill": {
+    "message": "Einige Optionen wurden nicht richtig eingetragen"
   }
 }

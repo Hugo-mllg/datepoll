@@ -43,8 +43,8 @@ function injectButton() {
   const button = document.createElement('button');
   button.id = BUTTON_ID;
   button.type = 'button';
-  button.title = 'Create date poll';
-  button.setAttribute('aria-label', 'Create date poll');
+  button.title = t('buttonTitle');
+  button.setAttribute('aria-label', t('buttonTitle'));
   button.innerHTML = CALENDAR_ICON;
   // Attach stays at the bottom when the text box grows to several lines; match its height and bottom offset.
   const attach = WA.attachButton().getBoundingClientRect();

@@ -10,7 +10,7 @@ Datepoll does not collect, send or sell any data. It has no server, no analytics
 
 ## What Datepoll accesses
 
-- **WhatsApp Web (`web.whatsapp.com`):** Datepoll adds a button to the chat footer. When you click **Create poll**, it opens WhatsApp's poll dialog and types in the question and date options you chose. It does not read your messages, contacts or chat list, and it never sends a message or poll. You press Send yourself.
+- **WhatsApp Web (`web.whatsapp.com`):** Datepoll adds a button to the chat footer. When you click **Preview poll**, it opens WhatsApp's poll dialog and types in the question and date options you chose. It does not read your messages, contacts or chat list, and it never sends a message or poll. You press Send yourself.
 
 ## What Datepoll stores
 

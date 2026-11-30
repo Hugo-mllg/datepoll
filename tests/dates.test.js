@@ -135,13 +135,13 @@ test('suggestFixes lists only changes that fit the limit', () => {
 
   // 14 days → weekdays (10) and weeks (2) fit
   assert.deepEqual(
-    suggestFixes({ days: twoWeeks }, 12).map((s) => [s.label, s.count]),
-    [['Weekdays only', 10], ['Group by week', 2]],
+    suggestFixes({ days: twoWeeks }, 12).map((s) => [s.id, s.count]),
+    [['fixWeekdaysOnly', 10], ['fixGroupByWeek', 2]],
   );
 
   // 14 days × 2 times = 28 → only grouping by week fits (weekdays 20, no times 14)
   assert.deepEqual(
-    suggestFixes({ days: twoWeeks, times: ['18:00', '20:00'] }, 12).map((s) => [s.label, s.count]),
-    [['Group by week', 2]],
+    suggestFixes({ days: twoWeeks, times: ['18:00', '20:00'] }, 12).map((s) => [s.id, s.count]),
+    [['fixGroupByWeek', 2]],
   );
 });
